@@ -1,5 +1,12 @@
 {
   "skills": {
+    "anti-ui-slop": {
+      "commit": "fc401e9e654cbafe427b0c98142fc8bccd0c4e7e",
+      "computedHash": "29e29b5bcb0bce74d329abe9c3c66be67ccd040afe31588a07871e623623afb4",
+      "skillPath": "skills/anti-ui-slop/SKILL.md",
+      "source": "uizze/uizze",
+      "sourceType": "github"
+    },
     "grill-me": {
       "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
