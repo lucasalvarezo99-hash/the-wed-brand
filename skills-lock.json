@@ -42,6 +42,13 @@
       "source": "kar2phi/video-lens",
       "sourceType": "github"
     },
+    "video-use": {
+      "commit": "43cfc566833548093455c9d4a46bd69913b7e552",
+      "computedHash": "51abac63c2a9189dc482cd9ae2674dd028e7e7a85e2439fc7e524cf553f867fc",
+      "skillPath": "SKILL.md",
+      "source": "browser-use/video-use",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
