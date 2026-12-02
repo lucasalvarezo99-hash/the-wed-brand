@@ -35,6 +35,13 @@
       "source": "Leonxlnx/taste-skill-classics",
       "sourceType": "github"
     },
+    "video-lens": {
+      "commit": "d89286fb2d7db49b307d2ab3b015f4f1054370d4",
+      "computedHash": "36aa58183b1cb0ebfc2d9eebedd2b97a888d4de1a926d5bbec6f67bc7cd4f395",
+      "skillPath": "skills/video-lens/SKILL.md",
+      "source": "kar2phi/video-lens",
+      "sourceType": "github"
+    },
     "web-design-guidelines": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
