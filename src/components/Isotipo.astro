@@ -2,10 +2,6 @@
 /**
  * Isotipo de The Wed Brand: dos círculos dibujados a mano que se cruzan.
  * Hereda el color del texto (currentColor). Fuente: public/brand/isotipo.svg
- *
- * Con `draw`, el isotipo se puede «dibujar» como un trazo de tinta: cada círculo
- * aparece barriendo desde el cruce de arriba (uno hacia cada lado). Lo anima
- * src/scripts/motion.ts (loading y Concepto creativo); sin animación se ve completo.
  */
 import raw from '../../public/brand/isotipo.svg?raw';
 
@@ -13,56 +9,18 @@ interface Props {
   class?: string;
   /** Texto alternativo. Si se omite, el isotipo es decorativo. */
   title?: string;
-  /** Prepara el isotipo para dibujarse (ver arriba). */
-  draw?: boolean;
 }
-const { class: className, title, draw = false } = Astro.props;
+const { class: className, title } = Astro.props;
 const path = raw.match(/<path[\s\S]*?\/>/)?.[0] ?? '';
-const d = path.match(/\sd="([^"]+)"/)?.[1] ?? '';
 const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 838 527';
-
-/* Barrido «de reloj» para cada círculo: un trazo muy grueso alrededor del centro
-   de cada círculo, que arranca en el cruce de arriba. Izquierda: antihorario. */
-const R = 170; // radio del barrido (el trazo de 2R cubre todo el círculo)
-const pt = (cx: number, cy: number, deg: number) => {
-  const a = (deg * Math.PI) / 180;
-  return `${(cx + R * Math.cos(a)).toFixed(1)} ${(cy + R * Math.sin(a)).toFixed(1)}`;
-};
-const wipe = (cx: number, cy: number, start: number, sweep: 0 | 1) =>
-  `M ${pt(cx, cy, start)} A ${R} ${R} 0 1 ${sweep} ${pt(cx, cy, start + 180)} A ${R} ${R} 0 1 ${sweep} ${pt(cx, cy, start)}`;
-const left = wipe(217, 263, -45, 0);
-const right = wipe(621, 264, -135, 1);
-const maskId = `iso-mask-${Math.random().toString(36).slice(2, 8)}`;
 ---
-{draw ? (
-  <svg
-    class:list={['isotipo', 'isotipo--draw', className]}
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox={viewBox}
-    role={title ? 'img' : undefined}
-    aria-hidden={title ? undefined : 'true'}
-    aria-label={title}
-    focusable="false"
-    data-iso-draw
-  >
-    <defs>
-      <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="838" height="527">
-        <path class="iso-wipe" d={left} fill="none" stroke="#fff" stroke-width={R * 2} pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="0" />
-        <path class="iso-wipe" d={right} fill="none" stroke="#fff" stroke-width={R * 2} pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="0" />
-      </mask>
-    </defs>
-    <path class="iso-ghost" d={d} fill="currentColor" fill-rule="evenodd" />
-    <path class="iso-ink" d={d} fill="currentColor" fill-rule="evenodd" mask={`url(#${maskId})`} />
-  </svg>
-) : (
-  <svg
-    class:list={['isotipo', className]}
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox={viewBox}
-    role={title ? 'img' : undefined}
-    aria-hidden={title ? undefined : 'true'}
-    aria-label={title}
-    focusable="false"
-    set:html={path}
-  />
-)}
+<svg
+  class:list={['isotipo', className]}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  focusable="false"
+  set:html={path}
+/>

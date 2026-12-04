@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Isotipo from '../components/Isotipo.astro';
-import Marquee from '../components/Marquee.astro';
 import { philosophy, concept } from '../data/home';
 import equipo from '../data/equipo.json';
 import fotoEquipo from '../assets/nosotras/cande-y-casu.jpg';
@@ -52,12 +51,10 @@ import '../styles/sections.css';
     </figure>
   </section>
 
-  <Marquee />
-
   <!-- Concepto creativo (lámina bordó) -->
   <section class="section tone-vino on-dark concept" aria-labelledby="concepto-title">
     <div class="container concept__grid">
-      <div class="concept__logo reveal" aria-hidden="true"><Isotipo draw /></div>
+      <div class="concept__logo reveal" aria-hidden="true"><Isotipo /></div>
       <div class="concept__text">
         <p class="tracked">{concept.label}</p>
         <h2 class="head__title reveal" id="concepto-title"><span>{concept.title}</span></h2>
@@ -82,10 +79,7 @@ import '../styles/sections.css';
       const range = document.createRange();
       range.setStart(node, i);
       range.setEnd(node, i + 1);
-      let top = range.getBoundingClientRect().top - grid.getBoundingClientRect().top;
-      // Si el texto todavía está subiendo (animación de aparición), se descuenta ese desplazamiento.
-      const moving = (node.parentElement?.closest('.reveal') ?? null) as HTMLElement | null;
-      if (moving) top -= new DOMMatrix(getComputedStyle(moving).transform).m42;
+      const top = range.getBoundingClientRect().top - grid.getBoundingClientRect().top;
       photo.style.setProperty('--photo-offset', `${Math.max(0, top)}px`);
       return;
     }

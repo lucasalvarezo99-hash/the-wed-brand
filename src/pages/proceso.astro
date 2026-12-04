@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
-import Marquee from '../components/Marquee.astro';
 import { site } from '../config/site';
 import { meeting } from '../data/home';
 import proceso from '../data/proceso.json';
@@ -45,8 +44,6 @@ const faqLd = {
       <a class="btn btn--light reveal" href={bookingHref} {...(site.bookingUrl ? { target: '_blank', rel: 'noopener' } : {})}>{meeting.cta}</a>
     </div>
   </section>
-
-  <Marquee direction={-1} />
 
   <!-- Preguntas frecuentes -->
   <section class="section faq" id="preguntas" aria-labelledby="preguntas-title">
