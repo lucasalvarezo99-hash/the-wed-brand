@@ -32,9 +32,9 @@
     line-height: 0.9;
     text-transform: uppercase;
   }
-  .wordmark__ch { display: inline-block; animation: letter-in 1s var(--ease) both; animation-delay: calc(var(--i) * 0.045s); }
+  .wordmark__letters { overflow: hidden; padding-bottom: 0.06em; }
+  .wordmark__ch { display: inline-block; }
   .wordmark__sp { width: 0.15em; }
-  @keyframes letter-in { from { opacity: 0; transform: translateY(0.25em); } }
 
   .hero__manifesto {
     max-width: none;
@@ -44,7 +44,6 @@
     line-height: 2;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    animation: fade-in 1.2s var(--ease) 0.5s both;
   }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1.5rem; animation: fade-in 1.2s var(--ease) 0.7s both; }
   @keyframes fade-in { from { opacity: 0; } }
@@ -270,3 +269,37 @@ main > .section:first-child { padding-top: clamp(3rem, 6vw, 6rem); }
   /* La foto arranca a la altura de «la identidad de marca, así que creamos…» (ajuste fino por script) */
   .about__photo { margin: var(--photo-offset, 10rem) 6vw 0 0 !important; }
 }
+
+/* ------------------------------------------------ animaciones */
+/* Las fotos que flotan con el scroll necesitan recortar el borde */
+.note__photo, .about__photo { overflow: hidden; }
+
+/* Tarjetas que entran inclinadas */
+.svc:nth-child(odd), .insp__item:nth-child(odd) { --tilt: -2.5deg; }
+.svc:nth-child(even), .insp__item:nth-child(even) { --tilt: 2.5deg; }
+
+/* Proceso: en pantallas grandes los pasos son tarjetas que pasan de costado */
+.process { overflow-x: clip; }
+.process.is-horizontal .steps { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+.process.is-horizontal .steps li {
+  flex: none;
+  width: clamp(300px, 27vw, 400px);
+  min-height: clamp(300px, 44vh, 420px);
+  padding: clamp(1.4rem, 2.2vw, 2.2rem);
+  align-content: space-between;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--crema) 45%, var(--base));
+}
+.process.is-horizontal .steps li:nth-child(3n+2) { background: var(--vino); color: var(--base); border-color: var(--vino); }
+.process.is-horizontal .steps li:nth-child(3n) { background: var(--celeste); border-color: var(--celeste); }
+.process.is-horizontal .steps li > .tracked {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--vino);
+}
+.process.is-horizontal .steps li:nth-child(3n+2) > .tracked { color: var(--base); }
+.process.is-horizontal .steps p { font-size: 0.92rem; }

@@ -1,0 +1,80 @@
+---
+/**
+ * Pantalla de carga (ref. adovasio.it): el isotipo se dibuja como un trazo de
+ * tinta mientras el contador va de 00 a 100; después la lámina sube y deja ver
+ * la página. Se muestra una vez por visita (la primera página que se abre).
+ * La animación vive en src/scripts/motion.ts; la decisión de mostrarla, en el
+ * <head> de Base.astro (clase `is-loading` en <html>).
+ */
+import Isotipo from './Isotipo.astro';
+---
+<div class="loader" aria-hidden="true" data-loader>
+  <span class="loader__count" data-loader-count>00</span>
+  <div class="loader__logo" data-loader-logo>
+    <Isotipo draw />
+  </div>
+  <span class="loader__pct">%</span>
+  <p class="loader__word" data-loader-word>[ The Wed Brand ]</p>
+  <span class="loader__bar"><span data-loader-bar></span></span>
+  <span class="loader__curtain" data-loader-curtain></span>
+</div>
+
+<style>
+  .loader { display: none; }
+  :global(html.is-loading) .loader,
+  :global(html.is-leaving) .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: var(--gutter);
+    background: var(--base);
+    color: var(--vino);
+    overflow: hidden;
+  }
+  /* Si algo falla, la lámina se va sola */
+  :global(html.is-loading) .loader { animation: loader-failsafe 0.6s var(--ease) 9s forwards; }
+  :global(html.is-loading) { overflow: hidden; }
+  .loader__logo { position: relative; z-index: 1; width: clamp(150px, 19vw, 260px); justify-self: center; }
+  .loader__logo :global(.iso-ghost) { opacity: 0.13; }
+  .loader__count,
+  .loader__pct {
+    font-family: var(--font-body);
+    font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1.05rem);
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .loader__pct { justify-self: end; }
+  .loader__word {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(2.5rem, 8vh, 5rem);
+    transform: translateX(-50%);
+    max-width: none;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .loader__bar {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: clamp(1.4rem, 4vh, 2.4rem);
+    height: 1px;
+    background: color-mix(in srgb, var(--vino) 15%, transparent);
+  }
+  .loader__bar span { display: block; height: 100%; background: var(--vino); transform-origin: left; transform: scaleX(0); }
+  /* Lámina bordó que sube y se lleva la pantalla de carga */
+  .loader__curtain {
+    position: absolute;
+    inset: 0;
+    background: var(--vino);
+    transform: translateY(101%);
+  }
+  @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+</style>

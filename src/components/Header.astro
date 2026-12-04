@@ -52,7 +52,7 @@ const isCurrent = (href: string) => href === current;
   </nav>
 
   <div class="menu-backdrop" hidden data-menu-backdrop></div>
-  <div class="menu on-dark" id="menu" hidden data-menu>
+  <div class="menu on-dark" id="menu" hidden data-menu data-lenis-prevent>
     <ul class="menu__list">
       {full.map((item, i) => (
         <li>

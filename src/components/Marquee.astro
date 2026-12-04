@@ -1,0 +1,57 @@
+---
+/**
+ * Franja de texto en movimiento (ref. manayerbamate.com). Corre sola y se
+ * acelera (o cambia de sentido) con el scroll. La mueve src/scripts/motion.ts;
+ * sin animación queda quieta.
+ */
+import Isotipo from './Isotipo.astro';
+import { site } from '../config/site';
+
+interface Props {
+  text?: string;
+  /** Sentido inicial: 1 = hacia la izquierda, -1 = hacia la derecha. */
+  direction?: 1 | -1;
+  class?: string;
+}
+const { text = site.tagline, direction = 1, class: className } = Astro.props;
+const label = text.replace(/\.$/, '');
+const items = Array.from({ length: 6 });
+---
+<div class:list={['marquee', className]} data-marquee data-direction={direction} aria-hidden="true">
+  <div class="marquee__track" data-marquee-track>
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {items.map(() => (
+          <span class="marquee__item">
+            <span>{label}</span>
+            <Isotipo class="marquee__iso" />
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: clamp(1.2rem, 2.5vw, 2rem);
+    border-block: 1px solid var(--line);
+    color: var(--vino);
+  }
+  .marquee__track { display: flex; width: max-content; will-change: transform; }
+  .marquee__group { display: flex; flex: none; }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.2rem, 2.5vw, 2.4rem);
+    padding-right: clamp(1.2rem, 2.5vw, 2.4rem);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 0.9rem + 3.4vw, 4.4rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marquee__item :global(.marquee__iso) { width: 1.2em; height: auto; flex: none; }
+</style>

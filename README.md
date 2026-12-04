@@ -65,6 +65,19 @@ Con la lista vacía (`[]`) la sección no se muestra.
 
 En `src/data/equipo.json`, dentro de cada persona: `"links": [{ "label": "LinkedIn", "href": "https://…" }]`.
 
+## Animaciones
+
+Todas las animaciones están en `src/scripts/motion.ts` (GSAP + ScrollTrigger + SplitText, y scroll suave con Lenis):
+
+- **Pantalla de carga** (`src/components/Loader.astro`): el isotipo se dibuja con un contador de 00 a 100 y una lámina bordó la levanta. Aparece en la primera página de cada visita. Para volver a verla, abrir el sitio en una pestaña nueva.
+- **Títulos y párrafos** suben línea por línea; **fotos** que se descubren y flotan con el scroll; **láminas de color** que entran con el borde curvo.
+- **Franja en movimiento** (`src/components/Marquee.astro`) con la frase de marca; se acelera y cambia de sentido con el scroll.
+- **Proceso**: en pantallas grandes los pasos pasan de costado como tarjetas.
+- **Concepto creativo**: el isotipo se dibuja con el scroll.
+- Transición entre páginas: la página nueva sube como una lámina.
+
+Si la persona tiene activado «reducir movimiento» en su sistema, no se anima nada y todo se muestra directo.
+
 ## Integraciones
 
 Todas se configuran con variables de entorno públicas (no hay claves secretas en el código). Copiar `.env.example` como `.env` en local, o cargarlas en el panel del hosting.
